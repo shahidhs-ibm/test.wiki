@@ -39,7 +39,7 @@ For RHEL 6.6 and SLES 11 build Ant 1.8 from source
 		
 For RHEL 6.6 and SLES 11 set Environment Variables for Ant
 
-		export ANT_HOME=/ant/dist
+		export ANT_HOME=/<source_root>/ant/dist
 		export PATH=$PATH:$ANT_HOME/bin
 
 ### Dependency build - Maven 3.3.3
@@ -129,7 +129,7 @@ Once build is complete you will see a build successful message.
 		
 4. Set CLASSPATH for ANTLR
 
-        export CLASSPATH=$CLASSPATH:/antlr4/tool/target/antlr4-4.5.1.jar
+        export CLASSPATH=$CLASSPATH:/<source_root>/antlr4/tool/target/antlr4-4.5.1.jar
 
 5. Verify the build
 You can verify installation and check version by running
