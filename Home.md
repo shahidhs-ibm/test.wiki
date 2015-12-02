@@ -31,7 +31,7 @@ Use the following commands to obtain dependencies
 ### Dependency build - Ant 1.8
 For RHEL 6.6 and SLES 11 build Ant 1.8 from source
 		
-		cd /
+		cd /<source_root>/
 		git clone https://github.com/apache/ant.git
 		cd ant
 		git checkout ANT_182
@@ -47,14 +47,14 @@ For RHEL 6.6 and SLES 11 set Environment Variables for Ant
 		
     * For RHEL 7.1 and SLES12/11
 		```
-		cd /
+		cd /<source_root>/
 		git clone https://git-wip-us.apache.org/repos/asf/maven.git/ --branch maven-3.3.3
 		cd maven
 		```	
 	
     * For RHEL6.6
 		```
-		cd /
+		cd /<source_root>/
 		git clone https://git-wip-us.apache.org/repos/asf/maven.git
 		cd maven
 		git checkout maven-3.3.3
@@ -110,13 +110,14 @@ Once build is complete you will see a build successful message.
 		
     * For RHEL 7.1 and SLES12/11
 		```
-		cd /
+		cd /<source_root>/
 		git clone --branch 4.5.1 https://github.com/antlr/antlr4.git
 		cd antlr4
 		```
 		
     * For RHEL 6.6 
 		```
+		cd /<source_root>/
 		git clone https://github.com/antlr/antlr4.git
                 cd antlr4
 		git checkout 4.5.1
