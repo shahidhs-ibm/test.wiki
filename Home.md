@@ -5,63 +5,31 @@
 #### _**General Note:**_
 i) When following the steps below please use a standard permission user unless otherwise specified.
 
-ii) A directory /<source_root>/ will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
+ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
 ## Building ANTLR
 
 ### Obtain pre-built dependencies 
 Use the following commands to obtain dependencies
  
-	RHEL7:
+ RHEL 7.1
+ 
+` yum install -y wget git java-1.7.1-ibm-devel ant`
 
-		yum install -y wget git java-1.7.1-ibm-devel ant
-
-	RHEL6:
+ RHEL 6.6
 	
-		yum install -y wget git java-1.7.1-ibm-devel
+` yum install -y wget git java-1.7.1-ibm-devel`
 
-	SLES12:
+ SLES 12
 
-		zypper install -y wget git-core java-1.7.1-ibm-devel ant
+` zypper install -y wget git-core java-1.7.1-ibm-devel ant`
 
-	SLES11:
+ SLES 11
 
-		zypper install -y wget git-core java-1_7_0-ibm-devel 
+` zypper install -y wget git-core java-1_7_0-ibm-devel `
 	   
-###  Set Environment Variables
-
-1. Set JAVA_HOME and PATH
-
-    RHEL7:
-
-        export JAVA_HOME=/usr/lib/jvm/java-1.7.1-ibm-1.7.1.3.10-1jpp.1.el7_1.s390x
-        export PATH=$PATH:$JAVA_HOME/bin
-		
-    RHEL6:
-
-        export JAVA_HOME=/usr/lib/jvm/java-1.7.1-ibm-1.7.1.3.10.s390x
-        export PATH=$PATH:$JAVA_HOME/bin
-		
-    SLES12:
-
-        export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm-1.7.1
-        export PATH=$PATH:$JAVA_HOME/bin
-		
-    SLES11:
-
-        export JAVA_HOME=/usr/lib64/jvm/java-1.7.0-ibm-1.7.0
-        export PATH=$PATH:$JAVA_HOME/bin
-
-		
-2. Set Maven Home and PATH
-
-    For RHEL 7, RHEL 6, SLES 12 and SLES 11
-
-        export M2_HOME=/maven_build
-        export PATH=$PATH:/$M2_HOME/bin
-
 ### Dependency build - Ant 1.8
-For RHEL 6 and SLES 11 build Ant 1.8 from source
+For RHEL 6.6 and SLES 11 build Ant 1.8 from source
 		
 		cd /
 		git clone https://github.com/apache/ant.git
@@ -69,7 +37,7 @@ For RHEL 6 and SLES 11 build Ant 1.8 from source
 		git checkout ANT_182
 		./build.sh
 		
-For RHEL 6 and SLES 11 set Environment Variables for Ant
+For RHEL 6.6 and SLES 11 set Environment Variables for Ant
 
 		export ANT_HOME=/ant/dist
 		export PATH=$PATH:$ANT_HOME/bin
@@ -77,14 +45,14 @@ For RHEL 6 and SLES 11 set Environment Variables for Ant
 ### Dependency build - Maven 3.3.3
 1. Download source from git and build Maven
 		
-    * For RHEL 7 and SLES12/11
+    * For RHEL 7.1 and SLES12/11
 		```
 		cd /
 		git clone https://git-wip-us.apache.org/repos/asf/maven.git/ --branch maven-3.3.3
 		cd maven
 		```	
 	
-    * For RHEL6
+    * For RHEL6.6
 		```
 		cd /
 		git clone https://git-wip-us.apache.org/repos/asf/maven.git
@@ -104,27 +72,27 @@ For RHEL 6 and SLES 11 set Environment Variables for Ant
 
 Once build is complete you will see a build successful message.
 
-### Product Build - ANTLR 4.5.1:
+### Product Build - ANTLR 4.5.1
 1. Set Environment Variables
 
     * Set JAVA_HOME and PATH
 
-        * RHEL7:
+        * RHEL 7.1
 		```
                 export JAVA_HOME=/usr/lib/jvm/java-1.7.1-ibm-1.7.1.3.10-1jpp.1.el7_1.s390x
                 export PATH=$PATH:$JAVA_HOME/bin
 		```		
-        * RHEL6:
+        * RHEL 6.1
 		```
                 export JAVA_HOME=/usr/lib/jvm/java-1.7.1-ibm-1.7.1.3.10.s390x
                 export PATH=$PATH:$JAVA_HOME/bin
 		```		
-        * SLES12:
+        * SLES 12
 		```
                 export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm-1.7.1
                 export PATH=$PATH:$JAVA_HOME/bin
 		```
-        * SLES11:
+        * SLES 11
 		```
                 export JAVA_HOME=/usr/lib64/jvm/java-1.7.0-ibm-1.7.0
                 export PATH=$PATH:$JAVA_HOME/bin
@@ -132,7 +100,7 @@ Once build is complete you will see a build successful message.
 		
     * Set Maven Home and PATH
 
-        * For RHEL 7, RHEL 6, SLES 12 and SLES 11
+        * For RHEL 7.1 , RHEL 6.6 , SLES 12 and SLES 11
         ```
             export M2_HOME=/maven_build
             export PATH=$PATH:/$M2_HOME/bin
@@ -140,14 +108,14 @@ Once build is complete you will see a build successful message.
 
 2. Download the ANTLR source code
 		
-    * For RHEL 7 and SLES12/11
+    * For RHEL 7.1 and SLES12/11
 		```
 		cd /
 		git clone --branch 4.5.1 https://github.com/antlr/antlr4.git
 		cd antlr4
 		```
 		
-    * For RHEL 6 
+    * For RHEL 6.6 
 		```
 		git clone https://github.com/antlr/antlr4.git
                 cd antlr4
@@ -180,3 +148,8 @@ You can verify installation and check version by running
 [ANTLR](http://www.antlr.org)
 [Maven](https://git-wip-us.apache.org/repos/asf/maven.git)
 [ANTLR4-download](https://github.com/antlr/antlr4)
+
+
+> 	The information provided in this article is accurate at the time of writing, but on-going development in the 
+> 	open-source projects involved may make the information incorrect or obsolete. Please contact us on [developerWorks](https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+> 	if you have any questions or feedback.
