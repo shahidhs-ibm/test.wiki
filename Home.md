@@ -70,14 +70,7 @@ This recipe uses Maven (version >= 3.3.3) to build ANTLR so it is first necessar
                 export JAVA_HOME=/usr/lib64/jvm/java-1.7.0-ibm-1.7.0
                 export PATH=$PATH:$JAVA_HOME/bin
 		```
-		
-    * Set Maven Home and PATH
 
-        * For RHEL 7.1 , RHEL 6.6 , SLES 12 and SLES 11
-        ```
-            export M2_HOME=/maven_build
-            export PATH=$PATH:/$M2_HOME/bin
-        ```
 
 2. Download the ANTLR source code
 
