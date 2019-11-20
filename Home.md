@@ -88,25 +88,33 @@ index 5e5fb741..3ec72768 100644
 
 ```
 
+Generate yaml, publish docker images and deploy knative-serving pods:
+```shell
 ./hack/release.sh --skip-tests --nopublish --notag-release
 ko publish ./cmd/activator ./cmd/autoscaler ./cmd/autoscaler-hpa ./cmd/controller ./cmd/default-domain ./cmd/networking/certmanager/ ./cmd/queue ./cmd/webhook
 kubectl apply -f serving.yaml -n knative-serving
+```
 
-Check all knative-serving pods are up
+Check all knative-serving pods are up:
+```shell
 kubectl -n knative-serving get pods
+```
 
-Edit 'vendor/knative.dev/test-infra/scripts/e2e-tests.sh' and 'vendor/knative.dev/test-infra/scripts/presubmit-tests.sh' and remove '-race' keyword occurances from the files.
+Edit `vendor/knative.dev/test-infra/scripts/e2e-tests.sh` and `vendor/knative.dev/test-infra/scripts/presubmit-tests.sh` and remove **'-race'** keyword occurrences from these files.
 
-Execute unit tests:
+
+Execute unit tests (Optional):
+```shell
 ./test/presubmit-tests.sh --unit-tests
-
-Edit 'vendor/knative.dev/test-infra/scripts/e2e-tests.sh' and 'vendor/knative.dev/test-infra/scripts/presubmit-tests.sh' and remove '-race' keyword occurrences from the files.
+```
 
 Execute scenario test:
 [helloworld-go](https://github.com/knative/docs/tree/v0.10.x/docs/serving/samples/hello-world/helloworld-go)
- 
-Build knative-eventing
 
+
+
+### Build knative-eventing
+```shell
 cd ${GOPATH}/src/knative.dev/
 git clone https://github.com/knative/eventing.git
 cd eventing/
@@ -114,12 +122,20 @@ git checkout v0.10.0
 cp ../serving/.ko.yaml .
 ./hack/release.sh --skip-tests --nopublish --notag-release
 kubectl apply -f eventing.yaml -n knative-eventing
+```
 
-Check all knative-eventing pods are up
+Check all knative-eventing pods are up:
+```shell
 kubectl -n knative-eventing get pods
+```
+
+Edit `vendor/knative.dev/test-infra/scripts/e2e-tests.sh` and `vendor/knative.dev/test-infra/scripts/presubmit-tests.sh` and remove **'-race'** keyword occurrences from the files.
+
 
 Execute unit tests:
+```shell
 ./test/presubmit-tests.sh --unit-tests
+```
 
 Execute scenario test:
 [helloworld-go](https://github.com/knative/docs/tree/v0.10.x/docs/eventing/samples/helloworld/helloworld-go)
