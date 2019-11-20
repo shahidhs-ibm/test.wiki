@@ -148,4 +148,4 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
 
 
 ## Reference
-[Knative](https://knative.dev/)
+* [Knative](https://knative.dev/)
