@@ -15,6 +15,7 @@ Knative is a Kubernetes-based platform to build, deploy, and manage modern serve
 * Istio integrated with Kubernetes -- Instructions can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes)
 
 ### Step 1: Install the dependencies
+
 Following the build instructions to build Istio and integrate with Kubernetes gets all necessary dependency packages installed.
 
 - Check all Istio and Kubernetes pods are up (pods in 'istio-system' and 'kube-system' should be in Running state):
@@ -50,94 +51,101 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
 ### Step 2: Build knative-build
 
 
-_The knative-build provides the docker images which can be used as base image to build knative-serving and knative-eventing_
+- The knative-build provides the docker images which can be used as base image to build knative-serving and knative-eventing.
 
 
-```shell
-mkdir ${GOPATH}/src/knative.dev
-cd ${GOPATH}/src/knative.dev
-git clone https://github.com/knative/build.git
-cd build/
-git checkout v0.7.0
-./hack/release.sh --skip-tests --nopublish --notag-release
-docker tag ko.local/github.com/knative/build/build-base:latest localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
-docker push localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
-```
+     ```shell
+     mkdir ${GOPATH}/src/knative.dev
+     cd ${GOPATH}/src/knative.dev
+     git clone https://github.com/knative/build.git
+     cd build/
+     git checkout v0.7.0
+     ./hack/release.sh --skip-tests --nopublish --notag-release
+     docker tag ko.local/github.com/knative/build/build-base:latest localhost:5000/v0.7.0/ko.local/github.com/knative     /build/build-base:latest
+     docker push localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
+     ```
 
 
 ### Step 3: Build knative-serving
-```shell
-cd ${GOPATH}/src/knative.dev/
-git clone https://github.com/knative/serving.git
-cd serving/
-git checkout v0.10.0
-```
+- Download the code:
+     ```shell
+     cd ${GOPATH}/src/knative.dev/
+     git clone https://github.com/knative/serving.git
+     cd serving/
+     git checkout v0.10.0
+     ```
 
-Edit .ko.yaml:
-```diff
-diff --git a/.ko.yaml b/.ko.yaml
-index 5e5fb741..3ec72768 100644
---- a/.ko.yaml
-+++ b/.ko.yaml
-@@ -1,4 +1,2 @@
- # Use :nonroot base image for all containers
--defaultBaseImage: gcr.io/distroless/static:nonroot
--baseImageOverrides:
--  knative.dev/serving/vendor/github.com/tsenart/vegeta: ubuntu:latest
-+defaultBaseImage: localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
+- Edit .ko.yaml:
+     ```diff
+     diff --git a/.ko.yaml b/.ko.yaml
+     index 5e5fb741..3ec72768 100644
+     --- a/.ko.yaml
+     +++ b/.ko.yaml
+     @@ -1,4 +1,2 @@
+     # Use :nonroot base image for all containers
+     -defaultBaseImage: gcr.io/distroless/static:nonroot
+     -baseImageOverrides:
+     -  knative.dev/serving/vendor/github.com/tsenart/vegeta: ubuntu:latest
+     +defaultBaseImage: localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
 
-```
+     ```
 
-Generate yaml, publish docker images and deploy knative-serving pods:
-```shell
-./hack/release.sh --skip-tests --nopublish --notag-release
-ko publish ./cmd/activator ./cmd/autoscaler ./cmd/autoscaler-hpa ./cmd/controller ./cmd/default-domain ./cmd/networking/certmanager/ ./cmd/queue ./cmd/webhook
-kubectl apply -f serving.yaml -n knative-serving
-```
+- Generate yaml, publish docker images and deploy knative-serving pods:
+     ```shell
+     ./hack/release.sh --skip-tests --nopublish --notag-release
+     ko publish ./cmd/activator ./cmd/autoscaler ./cmd/autoscaler-hpa ./cmd/controller ./cmd/default-domain                                              ./cmd/networking/certmanager/ ./cmd/queue ./cmd/webhook
+     kubectl apply -f serving.yaml -n knative-serving
+     ```
 
-Check all knative-serving pods are up:
-```shell
-kubectl -n knative-serving get pods
-```
+- Check all knative-serving pods are up:
+     ```shell
+     kubectl -n knative-serving get pods
+     ```
 
-Edit `vendor/knative.dev/test-infra/scripts/e2e-tests.sh` and `vendor/knative.dev/test-infra/scripts/presubmit-tests.sh` and remove **'-race'** keyword occurrences from these files.
-
-
-Execute unit tests (Optional):
-```shell
-./test/presubmit-tests.sh --unit-tests
-```
-
-Execute scenario test:
-[helloworld-go](https://github.com/knative/docs/tree/v0.10.x/docs/serving/samples/hello-world/helloworld-go)
+- Edit `vendor/knative.dev/test-infra/scripts/e2e-tests.sh` and `vendor/knative.dev/test-infra/scripts/presubmit-tests.sh` and remove **'-race'** keyword occurrences from these files.
 
 
+- Execute unit tests (Optional):
+     ```shell
+     ./test/presubmit-tests.sh --unit-tests
+     ```
 
-### Build knative-eventing
-```shell
-cd ${GOPATH}/src/knative.dev/
-git clone https://github.com/knative/eventing.git
-cd eventing/
-git checkout v0.10.0
-cp ../serving/.ko.yaml .
-./hack/release.sh --skip-tests --nopublish --notag-release
-kubectl apply -f eventing.yaml -n knative-eventing
-```
+- Execute scenario test:
 
-Check all knative-eventing pods are up:
-```shell
-kubectl -n knative-eventing get pods
-```
-
-Edit `vendor/knative.dev/test-infra/scripts/e2e-tests.sh` and `vendor/knative.dev/test-infra/scripts/presubmit-tests.sh` and remove **'-race'** keyword occurrences from the files.
+     [helloworld-go](https://github.com/knative/docs/tree/v0.10.x/docs/serving/samples/hello-world/helloworld-go)
 
 
-Execute unit tests:
-```shell
-./test/presubmit-tests.sh --unit-tests
-```
 
-Execute scenario test:
-[helloworld-go](https://github.com/knative/docs/tree/v0.10.x/docs/eventing/samples/helloworld/helloworld-go)
+### Step 4: Build knative-eventing
+- download the code, build and deploy:
+     ```shell
+     cd ${GOPATH}/src/knative.dev/
+     git clone https://github.com/knative/eventing.git
+     cd eventing/
+     git checkout v0.10.0
+     cp ../serving/.ko.yaml .
+     ./hack/release.sh --skip-tests --nopublish --notag-release
+     kubectl apply -f eventing.yaml -n knative-eventing
+     ```
+
+- Check all knative-eventing pods are up:
+     ```shell
+     kubectl -n knative-eventing get pods
+     ```
+
+- Edit `vendor/knative.dev/test-infra/scripts/e2e-tests.sh` and `vendor/knative.dev/test-infra/scripts/presubmit-tests.sh` and remove **'-race'** keyword occurrences from the files.
 
 
+- Execute unit tests:
+     ```shell
+     ./test/presubmit-tests.sh --unit-tests
+     ```
+
+- Execute scenario test:
+
+     [helloworld-go](https://github.com/knative/docs/tree/v0.10.x/docs/eventing/samples/helloworld/helloworld-go)
+
+
+
+## Reference
+[Knative](https://knative.dev/)
