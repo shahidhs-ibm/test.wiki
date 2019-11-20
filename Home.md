@@ -16,4 +16,95 @@ Istioctl and its associated binaries -- Instructions for building can be found [
 
 Istio integrated with Kubernetes -- Instructions can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes)
 
+Note: Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
+
+Step 1: Install the dependencies
+If you have followed build instructions to build Istio and integrate with Kubernetes, you should have got all dependency packages installed already.
+
+Check all istio and kubernetes pods are up (pods in 'istio-system' and 'kube-system' should be in Running state):
+kubectl get pods --all-namespaces
+
+Create a local registry to push images to:
+docker pull sinenomine/registry-s390x
+docker tag sinenomine/registry-s390x:latest s390x/registry:2
+docker run -it -d -p 5000:5000 s390x/registry:2
+export KO_DOCKER_REPO="localhost:5000/v0.7.0"
+
+Install go:
+If go installed version (from Istio build instructions) is lesser than 1.13 then install go version 1.13 or higher
+wget https://dl.google.com/go/go1.13.linux-s390x.tar.gz
+tar -C /usr/local -xzf go1.13.linux-s390x.tar.gz
+export GOROOT=/usr/local/go
+export GOPATH=/<source_root>/
+
+Install go dependencies 
+cd $GOPATH
+go get -u github.com/golang/dep/cmd/dep
+go get -u github.com/google/ko/cmd/ko
+
+Build Knative
+
+Build knative-build
+
+The knative-build provides the docker images which can be used as base image to build knative-serving and knative-eventing
+
+mkdir ${GOPATH}/src/knative.dev
+cd ${GOPATH}/src/knative.dev
+git clone https://github.com/knative/build.git
+cd build/
+git checkout v0.7.0
+./hack/release.sh --skip-tests --nopublish --notag-release
+docker tag ko.local/github.com/knative/build/build-base:latest localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
+docker push localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
+
+
+Build knative-serving
+
+cd ${GOPATH}/src/knative.dev/
+git clone https://github.com/knative/serving.git
+cd serving/
+git checkout v0.10.0
+Edit .ko.yaml:
+< defaultBaseImage: localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
+---
+> defaultBaseImage: gcr.io/distroless/static:nonroot
+> baseImageOverrides:
+>   knative.dev/serving/vendor/github.com/tsenart/vegeta: ubuntu:latest
+
+./hack/release.sh --skip-tests --nopublish --notag-release
+ko publish ./cmd/activator ./cmd/autoscaler ./cmd/autoscaler-hpa ./cmd/controller ./cmd/default-domain ./cmd/networking/certmanager/ ./cmd/queue ./cmd/webhook
+kubectl apply -f serving.yaml -n knative-serving
+
+Check all knative-serving pods are up
+kubectl -n knative-serving get pods
+
+Edit 'vendor/knative.dev/test-infra/scripts/e2e-tests.sh' and 'vendor/knative.dev/test-infra/scripts/presubmit-tests.sh' and remove '-race' keyword occurances from the files.
+
+Execute unit tests:
+./test/presubmit-tests.sh --unit-tests
+
+Edit 'vendor/knative.dev/test-infra/scripts/e2e-tests.sh' and 'vendor/knative.dev/test-infra/scripts/presubmit-tests.sh' and remove '-race' keyword occurrences from the files.
+
+Execute scenario test:
+[helloworld-go](https://github.com/knative/docs/tree/v0.10.x/docs/serving/samples/hello-world/helloworld-go)
+ 
+Build knative-eventing
+
+cd ${GOPATH}/src/knative.dev/
+git clone https://github.com/knative/eventing.git
+cd eventing/
+git checkout v0.10.0
+cp ../serving/.ko.yaml .
+./hack/release.sh --skip-tests --nopublish --notag-release
+kubectl apply -f eventing.yaml -n knative-eventing
+
+Check all knative-eventing pods are up
+kubectl -n knative-eventing get pods
+
+Execute unit tests:
+./test/presubmit-tests.sh --unit-tests
+
+Execute scenario test:
+[helloworld-go](https://github.com/knative/docs/tree/v0.10.x/docs/eventing/samples/helloworld/helloworld-go)
+
 
