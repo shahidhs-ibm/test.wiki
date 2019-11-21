@@ -37,6 +37,7 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
      tar -C /usr/local -xzf go1.13.linux-s390x.tar.gz
      export GOROOT=/usr/local/go
      export GOPATH=/<source_root>/
+     export PATH=/usr/local/go/bin:$PATH
      ```
 
 - Install go dependencies:
