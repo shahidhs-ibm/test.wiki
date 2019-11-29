@@ -10,7 +10,7 @@
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Prerequisites:
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/). When using static binaries for Docker, ensure to run docker as a service.
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.5, 7.6, 7.7) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/). When using static binaries for Docker, ensure to run docker as a service.
 * Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
 * Istio integrated with Kubernetes -- Instructions can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes)
 
@@ -110,6 +110,7 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
      ```shell
      ./test/presubmit-tests.sh --unit-tests
      ```
+	 Note: A test case failure is observered for TestAutoscalerPanicModeExponentialTrackAndStablize for s390x.
 
 - Execute scenario test:
 
