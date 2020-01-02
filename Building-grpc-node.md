@@ -65,9 +65,31 @@ npm install --build-from-source --unsafe-perm
 npm install --save-dev electron-mocha@8.1.2 (For RHEL 7.6 and Ubuntu 19.10 only)
 ```
 
+### Step 4: Testing (Optional)
+- Edit /<source_root>/grpc-node/run-tests.sh (For RHEL 7.5, 7.6, 7.7 Only):
+     ```diff
+     diff --git a/run-tests.sh b/run-tests.sh
+     index 01e6741..37a8bfd 100755
+     --- a/run-tests.sh
+     +++ b/run-tests.sh
+     @@ -26,7 +26,7 @@ set -ex
+      cd $ROOT
+     
+      if [ ! -n "$node_versions" ] ; then
+     -  node_versions="6 7 8 9 10 11 12"
+     +  node_versions="6 7 8 9 10 12"
+      fi
+     
+      set +ex
+     
+     ```
 
+- Execute the test suite:
+     ```shell
+     cd /<source_root>/grpc-node/
+     ./run-tests.sh
+     ```
 
-
-
-
+### Reference
+* [https://www.npmjs.com/package/grpc](https://www.npmjs.com/package/grpc)
 
