@@ -90,6 +90,10 @@ npm install --save-dev electron-mocha@8.1.2 (For RHEL 7.6 and Ubuntu 19.10 only)
      ./run-tests.sh
      ```
 
+- Execute scenario test:
+
+     [gRPC Node Quick Start](https://grpc.io/docs/quickstart/node)
+
 ### Reference
 * [https://www.npmjs.com/package/grpc](https://www.npmjs.com/package/grpc)
 
