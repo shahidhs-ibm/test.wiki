@@ -11,6 +11,8 @@
 
 ### Install the dependencies
 
+    export SOURCE_ROOT=/<source_root>/
+
 - Install dependency packages
 
     * RHEL (7.5, 7.6, 7.7)
